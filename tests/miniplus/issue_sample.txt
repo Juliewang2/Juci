@@ -1,0 +1,11 @@
+QuerySet.filter() crashes with `User.objects.filter(name__in=[])` on Python 3.8
+
+When calling `get_name_length()` from pkg.models.User.get_name I get:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/site-packages/pkg/views.py", line 5, in show
+    return u.get_name()
+  File "/usr/lib/python3.8/json/__init__.py", line 10, in dumps
+TypeError: unsupported type
+
+See pkg/models.py and docs/index.rst for details. Django version 3.2.1. The ValidationError is not raised.

@@ -1,0 +1,5 @@
+# Online documentation through MCP (Context7 by default; optional key in $CONTEXT7_API_KEY raises rate limits).
+# Never enable for benchmark runs: online search can surface the reference fix.
+agent:
+  mcp:
+    enabled: true

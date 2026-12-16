@@ -1,0 +1,177 @@
+# Juci documentation. Build: mkdocs serve -f mkdocs.mend.yml   (the upstream docs keep using mkdocs.yml)
+site_name: Juci
+site_description: Broken, not discarded. Mended, not hidden.
+docs_dir: docs-mend
+site_dir: site-mend
+copyright: Juci is built on mini-swe-agent (MIT License)
+
+theme:
+  name: material
+  logo: assets/seal.svg
+  favicon: assets/seal.svg
+  font:
+    text: Noto Sans
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: porcelain
+      toggle:
+        icon: material/weather-night
+        name: Night glaze
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Porcelain
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+        - locale: zh
+          name: 中文
+          site_name: 锔瓷 Juci
+          site_description: 破而不弃，补而不掩。
+          nav_translations:
+            "Home": "首页"
+            "The story": "故事"
+            "Get started": "开始"
+            "Install": "安装"
+            "Your first mend": "第一次修补"
+            "How Juci works": "Juci 如何工作"
+            "Use Juci": "使用 Juci"
+            "The terminal": "终端界面"
+            "Shortcuts and commands": "快捷键与命令"
+            "Asking before acting": "执行前确认"
+            "Capabilities": "能力"
+            "Documentation library": "文档库"
+            "Online docs (MCP)": "在线文档（MCP）"
+            "Code navigation": "代码导航"
+            "Todo list": "待办清单"
+            "Long outputs and long sessions": "长输出与长会话"
+            "Checks (hooks)": "检查（hooks）"
+            "Repository search and subagents": "仓库检索与子 agent"
+            "Configure": "配置"
+            "Turning features on and off": "开关功能"
+            "Models and keys": "模型与密钥"
+            "Settings reference": "配置项参考"
+            "Reference": "参考"
+            "The mend command": "mend 命令"
+            "Commands the agent can use": "agent 可用的命令"
+            "Files and folders": "文件与目录"
+            "Safety and fairness": "安全与公平"
+            "Help": "帮助"
+            "Troubleshooting": "故障排查"
+            "FAQ": "常见问题"
+        - locale: fr
+          name: Français
+          site_description: Brisé, mais pas jeté. Réparé, mais pas caché.
+          nav_translations:
+            "Home": "Accueil"
+            "The story": "L'histoire"
+            "Get started": "Premiers pas"
+            "Install": "Installation"
+            "Your first mend": "Première réparation"
+            "How Juci works": "Comment fonctionne Juci"
+            "Use Juci": "Utiliser Juci"
+            "The terminal": "Le terminal"
+            "Shortcuts and commands": "Raccourcis et commandes"
+            "Asking before acting": "Demander avant d'agir"
+            "Capabilities": "Fonctionnalités"
+            "Documentation library": "Bibliothèque de documentation"
+            "Online docs (MCP)": "Documentation en ligne (MCP)"
+            "Code navigation": "Navigation dans le code"
+            "Todo list": "Liste de tâches"
+            "Long outputs and long sessions": "Longues sorties, longues sessions"
+            "Checks (hooks)": "Vérifications (hooks)"
+            "Repository search and subagents": "Recherche dans le dépôt et sous-agents"
+            "Configure": "Configuration"
+            "Turning features on and off": "Activer et désactiver"
+            "Models and keys": "Modèles et clés"
+            "Settings reference": "Référence des réglages"
+            "Reference": "Référence"
+            "The mend command": "La commande mend"
+            "Commands the agent can use": "Commandes de l'agent"
+            "Files and folders": "Fichiers et dossiers"
+            "Safety and fairness": "Sécurité et équité"
+            "Help": "Aide"
+            "Troubleshooting": "Dépannage"
+            "FAQ": "FAQ"
+
+extra_css:
+  - assets/mend.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "#"
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - The story: story.md
+  - Get started:
+      - start/index.md
+      - Install: start/install.md
+      - Your first mend: start/first-mend.md
+      - How Juci works: start/how-it-works.md
+  - Use Juci:
+      - use/index.md
+      - The terminal: use/terminal.md
+      - Shortcuts and commands: use/shortcuts.md
+      - Asking before acting: use/modes.md
+  - Capabilities:
+      - capabilities/index.md
+      - Documentation library: capabilities/knowledge-base.md
+      - Online docs (MCP): capabilities/online-docs.md
+      - Code navigation: capabilities/navigation.md
+      - Todo list: capabilities/todo.md
+      - Long outputs and long sessions: capabilities/context.md
+      - Checks (hooks): capabilities/checks.md
+      - Repository search and subagents: capabilities/repository-features.md
+  - Configure:
+      - configure/index.md
+      - Turning features on and off: configure/features.md
+      - Models and keys: configure/models.md
+      - Settings reference: configure/reference.md
+  - Reference:
+      - reference/index.md
+      - The mend command: reference/cli.md
+      - Commands the agent can use: reference/agent-commands.md
+      - Files and folders: reference/files.md
+  - Safety and fairness: safety.md
+  - Help:
+      - help/index.md
+      - Troubleshooting: help/troubleshooting.md
+      - FAQ: help/faq.md

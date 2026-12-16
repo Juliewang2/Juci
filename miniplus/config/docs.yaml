@@ -1,0 +1,4 @@
+# Local documentation knowledge base: put .md / .rst / .txt files in ~/.config/mend/docs/<library>/
+agent:
+  docs:
+    enabled: true

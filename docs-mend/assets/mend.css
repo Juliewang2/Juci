@@ -1,0 +1,407 @@
+/* mend: broken blue-and-white porcelain. Cold colours only; the vermilion seal is the one warm mark. */
+
+[data-md-color-scheme="porcelain"] {
+  --mend-cobalt: #1e3a6e;
+  --mend-indigo: #2b4c7e;
+  --mend-wash: #5f7fa8;
+  --mend-celadon: #6f9a9a;
+  --mend-staple: #8a9bb0;
+  --mend-glaze: #f4f7fa;
+  --mend-paper: #e9eff5;
+  --md-default-bg-color: var(--mend-glaze);
+  --md-default-fg-color: #1b2430;
+  --md-default-fg-color--light: #46536a;
+  --md-default-fg-color--lighter: #7c889c;
+  --md-primary-fg-color: var(--mend-cobalt);
+  --md-primary-fg-color--light: var(--mend-indigo);
+  --md-primary-fg-color--dark: #142850;
+  --md-primary-bg-color: #f4f7fa;
+  --md-accent-fg-color: #2f6f8f;
+  --md-typeset-a-color: #24508f;
+  --md-code-bg-color: var(--mend-paper);
+  --md-code-fg-color: #1f2d44;
+  --md-footer-bg-color: #142850;
+  --md-footer-bg-color--dark: #0f1f3d;
+  --mend-crack-opacity: 0.09;
+}
+
+[data-md-color-scheme="slate"] {
+  --mend-cobalt: #8fb3e8;
+  --mend-indigo: #6f94cc;
+  --mend-wash: #50709c;
+  --mend-celadon: #7fb3b0;
+  --mend-staple: #9fb0c6;
+  --mend-glaze: #0e1626;
+  --mend-paper: #16223a;
+  --md-hue: 220;
+  --md-default-bg-color: var(--mend-glaze);
+  --md-default-fg-color: #d6e2f0;
+  --md-default-fg-color--light: #a9b8cc;
+  --md-default-fg-color--lighter: #73839b;
+  --md-default-fg-color--lightest: #2a3a55;
+  --md-primary-fg-color: #12213d;
+  --md-primary-fg-color--light: #1b2d50;
+  --md-primary-fg-color--dark: #0b1528;
+  --md-primary-bg-color: #d6e2f0;
+  --md-accent-fg-color: #8fb3e8;
+  --md-typeset-a-color: #8fb3e8;
+  --md-code-bg-color: var(--mend-paper);
+  --md-code-fg-color: #d6e2f0;
+  --md-footer-bg-color: #0b1528;
+  --md-footer-bg-color--dark: #08101f;
+  --mend-crack-opacity: 0.16;
+}
+
+/* hairline cracks across the glaze */
+.md-main {
+  position: relative;
+}
+.md-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("crack.svg") repeat;
+  background-size: 640px;
+  opacity: var(--mend-crack-opacity);
+  pointer-events: none;
+}
+.md-main__inner {
+  position: relative;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: "Noto Serif", "Noto Serif SC", Georgia, serif;
+  color: var(--mend-cobalt);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.md-typeset h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid color-mix(in srgb, var(--mend-wash) 35%, transparent);
+}
+.md-typeset h3 {
+  color: var(--mend-indigo);
+}
+
+/* a stapled rule: the crack, closed */
+.md-typeset hr {
+  height: 24px;
+  border: 0;
+  background: url("staple.svg") center / 120px 24px no-repeat;
+}
+
+.md-typeset code {
+  border-radius: 3px;
+}
+.md-typeset table:not([class]) {
+  border: 1px solid color-mix(in srgb, var(--mend-wash) 30%, transparent);
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th {
+  background: color-mix(in srgb, var(--mend-indigo) 12%, transparent);
+  color: var(--mend-cobalt);
+}
+.md-typeset kbd {
+  color: var(--mend-cobalt);
+}
+
+/* hero on the home page */
+.mend-hero {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  margin: 1rem 0 2rem;
+  padding: 1.6rem 1.8rem;
+  border: 1px solid color-mix(in srgb, var(--mend-wash) 35%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mend-paper) 75%, transparent);
+}
+.mend-hero img {
+  width: 84px;
+  height: 84px;
+  flex: none;
+}
+.mend-hero h1 {
+  margin: 0 0 0.2em;
+  font-size: 2.2rem;
+}
+.mend-hero p {
+  margin: 0.2em 0;
+}
+.mend-hero .mend-slogan {
+  font-family: "Noto Serif", Georgia, serif;
+  font-style: italic;
+  color: var(--mend-indigo);
+  font-size: 1.05rem;
+}
+
+/* the seal as inline text */
+.mend-seal {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  background: #c8372d;
+  color: #f6efe6;
+  font-weight: 700;
+  font-family: "Noto Serif SC", serif;
+}
+
+/* cards */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-color: color-mix(in srgb, var(--mend-wash) 35%, transparent);
+  background: color-mix(in srgb, var(--mend-glaze) 70%, transparent);
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--mend-indigo);
+  box-shadow: 0 0 0 1px var(--mend-indigo);
+}
+
+/* callouts in glaze colours */
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--mend-indigo);
+}
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary {
+  background: color-mix(in srgb, var(--mend-indigo) 12%, transparent);
+}
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before {
+  background-color: var(--mend-indigo);
+}
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+  border-color: var(--mend-celadon);
+}
+.md-typeset .tip > .admonition-title,
+.md-typeset .tip > summary {
+  background: color-mix(in srgb, var(--mend-celadon) 14%, transparent);
+}
+.md-typeset .tip > .admonition-title::before,
+.md-typeset .tip > summary::before {
+  background-color: var(--mend-celadon);
+}
+
+/* the six steps of a mend */
+.mend-steps {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0 !important;
+}
+.mend-steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.4em;
+  margin-bottom: 0.6em;
+}
+.mend-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1px solid var(--mend-indigo);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.55em;
+  font-size: 0.85em;
+  color: var(--mend-indigo);
+}
+
+/* home page: four cards as a 2 × 2 block */
+.md-typeset .grid.mend-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .grid.mend-four {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- the story: warm chapters (kiln fire, the house, the mender) alternate with cold ones (rules, war, water) ---- */
+[data-md-color-scheme="porcelain"] {
+  --juci-warm-bg: #f6ede1;
+  --juci-warm-fg: #3d2c22;
+  --juci-warm-head: #9b4a2c;
+  --juci-warm-rule: #d9b99a;
+  --juci-cold-bg: #e7eef6;
+  --juci-cold-fg: #1c2838;
+  --juci-cold-head: #1e3a6e;
+  --juci-cold-rule: #a9bcd3;
+}
+[data-md-color-scheme="slate"] {
+  --juci-warm-bg: #2a1f19;
+  --juci-warm-fg: #eadbc8;
+  --juci-warm-head: #e3a272;
+  --juci-warm-rule: #5c4130;
+  --juci-cold-bg: #121f36;
+  --juci-cold-fg: #d3e0ef;
+  --juci-cold-head: #8fb3e8;
+  --juci-cold-rule: #2b4268;
+}
+
+.juci-warm,
+.juci-cold {
+  margin: 0 -1.2rem;
+  padding: 1.4rem 1.8rem 1.2rem;
+  border-left: 3px solid;
+  line-height: 1.75;
+}
+.juci-warm {
+  background: var(--juci-warm-bg);
+  color: var(--juci-warm-fg);
+  border-color: var(--juci-warm-rule);
+}
+.juci-cold {
+  background: var(--juci-cold-bg);
+  color: var(--juci-cold-fg);
+  border-color: var(--juci-cold-rule);
+}
+.md-typeset .juci-warm h2,
+.md-typeset .juci-cold h2 {
+  margin-top: 0.2rem;
+  border: 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+.md-typeset .juci-warm h2 {
+  color: var(--juci-warm-head);
+}
+.md-typeset .juci-cold h2 {
+  color: var(--juci-cold-head);
+}
+.md-typeset .juci-warm em {
+  color: var(--juci-warm-head);
+}
+
+.md-typeset .juci-epigraph {
+  margin: 1.4rem 0;
+  text-align: center;
+  font-family: "Noto Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--mend-indigo);
+}
+.md-typeset .juci-warm .juci-epigraph {
+  color: var(--juci-warm-head);
+}
+
+.md-typeset .juci-card table:not([class]) {
+  font-size: 0.74rem;
+  border: 0;
+}
+.md-typeset .juci-card table:not([class]) thead {
+  display: none;
+}
+.md-typeset .juci-card table:not([class]) td:first-child {
+  white-space: nowrap;
+  color: var(--mend-cobalt);
+  width: 7rem;
+}
+
+/* the inscription beside the seal on the home page */
+.md-typeset .mend-inscription {
+  margin-top: 0.6em;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .mend-prologue {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  border-left: 2px solid var(--mend-wash);
+  padding-left: 1.2rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* the story's Chinese: a large ink character per chapter, and a verse in characters, pinyin and English */
+.juci-warm,
+.juci-cold {
+  position: relative;
+  overflow: hidden;
+}
+.md-typeset .juci-glyph {
+  position: absolute;
+  top: -0.4rem;
+  right: 1.2rem;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 7.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.09;
+  pointer-events: none;
+  user-select: none;
+}
+.md-typeset .juci-warm .juci-glyph {
+  color: var(--juci-warm-head);
+}
+.md-typeset .juci-cold .juci-glyph {
+  color: var(--juci-cold-head);
+}
+.md-typeset .juci-glyph-note {
+  margin: -0.6rem 0 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+.md-typeset .juci-verse {
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-left: 1px solid currentColor;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.md-typeset .juci-verse .zh {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+}
+.md-typeset .juci-verse .py {
+  font-size: 0.72rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+.md-typeset .juci-verse .en {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 0.85rem;
+}
+.md-typeset .juci-verse .src {
+  font-size: 0.66rem;
+  opacity: 0.65;
+}
+.md-typeset .juci-verse .src::before {
+  content: "— ";
+}
+.md-typeset .juci-say {
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.75;
+  margin-top: -0.6rem;
+}
+.md-typeset .juci-verse p {
+  margin: 0;
+}
+.md-typeset .juci-verse span {
+  display: block;
+  margin: 0.12rem 0;
+}
+
+/* Chinese has no italics: slanted characters look broken, so set the lines upright and give them air */
+html[lang^="zh"] .md-typeset .juci-epigraph,
+html[lang^="zh"] .md-typeset .mend-slogan,
+html[lang^="zh"] .md-typeset .mend-inscription,
+html[lang^="zh"] .md-typeset em {
+  font-style: normal;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+html[lang^="zh"] .md-typeset .juci-epigraph,
+html[lang^="zh"] .md-typeset .mend-slogan {
+  letter-spacing: 0.25em;
+}

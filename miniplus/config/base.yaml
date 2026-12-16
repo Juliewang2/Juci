@@ -1,0 +1,29 @@
+# Layer on top of the upstream config: -c swebench.yaml [-c <model config>] -c base.yaml [-c <feature>.yaml ...]
+# Convention: every feature has `agent.<feature>.enabled: false` here; its override file only flips that switch.
+agent:
+  agent_class: miniplus.agents.plus_agent.PlusAgent
+  hooks:
+    enabled: false
+    handlers:
+      - {event: pre_command, function: miniplus.hooks.builtin.block_dangerous}
+      - {event: post_command, function: miniplus.hooks.builtin.syntax_check}
+      - {event: pre_submit, function: miniplus.hooks.builtin.check_submission}
+  spill:
+    enabled: false
+  compact:
+    enabled: false
+  todo:
+    enabled: false
+  tools:
+    enabled: false
+  hints:
+    enabled: false
+  rag:
+    commands: false
+    inject: false
+  subagent:
+    enabled: false
+  docs:
+    enabled: false
+  mcp:
+    enabled: false

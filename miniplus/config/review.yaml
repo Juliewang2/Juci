@@ -1,0 +1,9 @@
+# Automatic review before every submission (blocks once if the reviewer asks for changes). Needs hooks.
+agent:
+  hooks:
+    enabled: true
+    handlers:
+      - {event: pre_command, function: miniplus.hooks.builtin.block_dangerous}
+      - {event: post_command, function: miniplus.hooks.builtin.syntax_check}
+      - {event: pre_submit, function: miniplus.hooks.builtin.check_submission}
+      - {event: pre_submit, function: miniplus.subagents.review_submission}
